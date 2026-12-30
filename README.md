@@ -1,3 +1,114 @@
+# LUMEA | Multimedia Engine Research
+
+**Experimental Video Decoding, Playback and Memory Optimization**
+
+映像復号・再生・メモリー最適化の実験研究プロジェクト
+
+---
+
+## Latest Research | 最新の研究成果
+
+### Stage 132 — Adaptive Prefetching and Playback Indexing
+
+December 30, 2026
+
+- [English Technical Report](LUMEA_Stage132_EN.md)
+- [日本語技術報告書](LUMEA_Stage132_JA.md)
+- [Benchmark Data / 全測定データ](LUMEA_Stage132.csv)
+
+### Experimental Results | 実験結果
+
+| Measurement / 測定項目 | Result / 結果 |
+|---|---:|
+| Decoder instances / 復号器 | 1 |
+| Decoder threads / 復号スレッド | 4 |
+| Benchmark runs / 試行回数 | 16 |
+| Verified frames / 照合枚数 | 6,144 |
+| Pixel mismatches / 画素不一致 | 0 |
+
+### Stage 132 Performance Comparison
+
+Median processing time across four runs per configuration.
+
+| Stage | Playback Index | First Transfer | Total Time |
+|---|---|---:|---:|
+| 129 | OFF | 213.914 ms | 3777.358 ms |
+| 131 | OFF | 212.776 ms | 4003.897 ms |
+| 132 | OFF | 239.138 ms | 3709.291 ms |
+| 132 | ON | 318.487 ms | 4008.790 ms |
+
+The playback index did not demonstrate a consistent
+performance improvement in this experiment.
+
+今回の試験では、再生用位置表による安定した
+処理時間の短縮は確認できませんでした。
+
+Test environment: Linux x86_64, FFV1, 640×360,
+60 fps source, 384 frames per run, software rendering.
+Input and presentation helpers were used separately.
+
+These results do not establish real-time 8K playback
+performance or physical GPU performance.
+
+本測定は8Kリアルタイム再生性能や
+実機GPU性能を示すものではありません。
+
+---
+
+## Research Areas | 研究領域
+
+- Video decoding optimization / 映像復号の高速化
+- Adaptive prefetching / 自動先読み制御
+- Memory reuse / メモリー再利用
+- Reference-based frame sharing / 画像の住所共有
+- Multi-layer frame processing / 多層フレーム処理
+- CPU and GPU workload distribution / CPU・GPU負荷分散
+- Playback latency reduction / 再生待ち時間の削減
+- Pixel-exact verification / 全画素完全一致の検証
+- Encoder-decoder cooperation / 圧縮・復号の連携
+
+## Research Principles | 研究方針
+
+- Preserve decoded image quality.
+- Measure processing and waiting time separately.
+- Account for memory usage and data movement.
+- Publish both successful and unsuccessful experiments.
+
+画質を維持しながら処理時間と待機時間を分離し、
+メモリー使用量やデータ転送費用も含めて評価します。
+
+高速化に成功した実験と、期待した効果が得られなかった
+実験の両方を公開します。
+
+## Publication Policy | 公開方針
+
+This repository publishes selected experimental results,
+benchmark data and technical reports.
+
+Implementation source code and private development
+materials are maintained separately.
+
+本リポジトリでは、選定した実験結果、測定データ、
+技術報告書を公開しています。
+
+実装ソースコードおよび非公開の開発資料は
+別途管理しています。
+
+---
+
+## Previous Research | 過去の研究成果
+
+[PE7 Benchmark Data / 全30試行](PE7-trials.csv)
+
+The following AV2 playback tests were conducted under
+different conditions and cannot be directly compared
+with Stage 132.
+
+以下のAV2再生試験は第132段階と測定条件が異なるため、
+直接の速度比較はできません。
+
+---
+
 # LUMEA PE7 | AV2 playback test
 
 Windows • 30 trials • 96 frames per trial • target 30 fps
