@@ -1,12 +1,138 @@
 # LUMEA | Multimedia Engine Research
 
-**Experimental Video Decoding, Playback and Memory Optimization**
+**Experimental Video Decoding, Encoding, Playback and Memory Optimization**
 
-映像復号・再生・メモリー最適化の実験研究プロジェクト
+映像復号・圧縮・再生・メモリー最適化の実験研究プロジェクト
+
+Independent multimedia engine research focusing on processing
+speed, memory efficiency, energy efficiency and pixel-exact output.
+
+処理速度・メモリー効率・エネルギー効率・全画素完全一致を
+追求する独立した映像処理エンジンの研究プロジェクトです。
 
 ---
 
 ## Latest Research | 最新の研究成果
+
+### Stage 200 — LUMEA ZeroPass
+
+**200th Research Milestone | 第200段階記念**
+
+December 31, 2026
+
+**8K H.266 (VVC) Decoding and FFV1 Lossless Encoding**
+
+8K映像の復号・可逆圧縮・メモリー共有の統合実験
+
+- [English Technical Report](LUMEA_Stage200_EN.md)
+- [日本語技術報告書](LUMEA_Stage200_JA.md)
+- [Benchmark Data / 全25走の測定データ](LUMEA_Stage200.csv)
+
+#### Experimental Results | 実験結果
+
+| Measurement / 測定項目 | Result / 結果 |
+|---|---:|
+| Resolution / 解像度 | 7680 × 4320 |
+| Input codec / 入力形式 | H.266 (VVC) |
+| Output codec / 出力形式 | FFV1 Lossless |
+| Decoder instances / 復号器 | 1 |
+| Decoder threads / 復号スレッド | 4 |
+| Benchmark runs / 試行回数 | 25 |
+| Stage 198 time reduction / 処理時間短縮 | 10.50% |
+| Stage 200 time reduction / 処理時間短縮 | 5.21% |
+| Pixel mismatches / 画素不一致 | 0 |
+| FFV1 byte mismatches / 圧縮データ不一致 | 0 |
+
+#### Research Focus | 研究内容
+
+- Reference-based memory sharing / 住所方式によるメモリー共有
+- Direct processing of uniform regions / 同色区画の直接処理
+- Selective reconstruction / 必要な部分だけの復元
+- Redundant computation reduction / 重複計算の削減
+- Decoder-encoder cooperation / 復号器と圧縮器の連携
+- Memory traffic reduction / メモリー転送量の削減
+- Pixel-exact lossless processing / 全画素完全一致の可逆処理
+
+#### Performance Evaluation | 性能評価
+
+Processing time reductions are based on median elapsed
+times against the FFmpeg VVC decoder baseline within
+the same experimental pipeline.
+
+Stage 198 achieved the fastest median processing time
+in this comparison. Stage 200 explores alternative
+memory-sharing and direct-processing techniques.
+
+All tested configurations preserved pixel-exact
+output and identical FFV1 compressed data.
+
+処理時間の短縮率は、共通の実験工程において
+FFmpegのVVC復号器を使用した基準方式との
+処理時間の中央値から算出しています。
+
+今回の比較では第198段階が最速となりました。
+第200段階ではメモリー共有と直接処理の
+新たな可能性を検証しました。
+
+全比較方式で全画素・圧縮データの完全一致を確認しました。
+
+#### Verification Policy | 検証方針
+
+Performance improvements must preserve output accuracy.
+CPU time and elapsed time are evaluated separately.
+Energy savings require independent power measurements.
+
+These results are specific to the tested samples and
+experimental environment. They do not establish universal
+performance improvements or real-time 8K playback capability.
+
+高速化と同時に出力の正確性を維持します。
+CPU使用時間と経過時間は分けて評価します。
+消費電力量の削減については実測による検証を必要とします。
+
+今回の結果は使用した試料および実験環境に限定されます。
+あらゆる映像での性能向上や8Kリアルタイム再生能力を
+保証するものではありません。
+
+---
+
+## LUMEA Engine Architecture | エンジン構成
+
+The following experimental components are under development.
+
+以下の研究用エンジンおよび制御機構を開発しています。
+
+| Component | Research Objective / 研究目的 |
+|---|---|
+| LUMEA Origin Engine | Frame ownership and memory sharing / 原画・住所管理 |
+| LUMEA Maxwell Engine | Workload prediction and scheduling / 仕事量予測・配属制御 |
+| LUMEA Joule Engine | Processing cost and energy evaluation / 処理費用・電力効率評価 |
+| LUMEA ZeroPass | Direct data access and selective reconstruction / 直接参照・部分復元 |
+
+Development focuses on reducing unnecessary computation,
+data movement and waiting time while preserving output accuracy.
+
+不要な計算・データ移動・待機時間を削減しながら、
+出力の正確性を維持することを目指しています。
+
+---
+
+## Research Goals | 研究目標
+
+| Objective | 研究目標 |
+|---|---|
+| High Performance | 高速処理 |
+| Low Memory Usage | 省メモリー |
+| Energy Efficiency | 省電力 |
+| Pixel-Exact Output | 全画素完全一致 |
+
+**Process only what is necessary. Reuse what already exists.**
+
+必要な部分だけを処理し、すでに存在するものを再利用する。
+
+---
+
+## Research Archive | 過去の実験記録
 
 ### Stage 132 — Adaptive Prefetching and Playback Indexing
 
@@ -16,7 +142,7 @@ December 30, 2026
 - [日本語技術報告書](LUMEA_Stage132_JA.md)
 - [Benchmark Data / 全測定データ](LUMEA_Stage132.csv)
 
-### Experimental Results | 実験結果
+#### Experimental Results | 実験結果
 
 | Measurement / 測定項目 | Result / 結果 |
 |---|---:|
@@ -26,7 +152,7 @@ December 30, 2026
 | Verified frames / 照合枚数 | 6,144 |
 | Pixel mismatches / 画素不一致 | 0 |
 
-### Stage 132 Performance Comparison
+#### Stage 132 Performance Comparison
 
 Median processing time across four runs per configuration.
 
@@ -58,6 +184,7 @@ performance or physical GPU performance.
 ## Research Areas | 研究領域
 
 - Video decoding optimization / 映像復号の高速化
+- Lossless encoding optimization / 可逆圧縮の高速化
 - Adaptive prefetching / 自動先読み制御
 - Memory reuse / メモリー再利用
 - Reference-based frame sharing / 画像の住所共有
@@ -66,19 +193,36 @@ performance or physical GPU performance.
 - Playback latency reduction / 再生待ち時間の削減
 - Pixel-exact verification / 全画素完全一致の検証
 - Encoder-decoder cooperation / 圧縮・復号の連携
+- Adaptive scheduling / 適応型配属制御
+- Energy-aware processing / 電力効率を考慮した処理
+- Zero-copy data access / ゼロコピーによるデータ参照
+- Selective reconstruction / 選択的復元
+- Memory bandwidth optimization / メモリー帯域の最適化
+
+---
 
 ## Research Principles | 研究方針
 
 - Preserve decoded image quality.
+- Maintain pixel-exact output.
+- Verify compressed data consistency where applicable.
 - Measure processing and waiting time separately.
 - Account for memory usage and data movement.
+- Evaluate CPU time and elapsed time independently.
+- Distinguish measured energy from estimated energy.
 - Publish both successful and unsuccessful experiments.
 
-画質を維持しながら処理時間と待機時間を分離し、
+画質と全画素完全一致を維持しながら、
+処理時間と待機時間を分離し、
 メモリー使用量やデータ転送費用も含めて評価します。
+
+CPU使用時間と経過時間を個別に測定し、
+消費電力量の実測値と推定値を明確に区別します。
 
 高速化に成功した実験と、期待した効果が得られなかった
 実験の両方を公開します。
+
+---
 
 ## Publication Policy | 公開方針
 
@@ -88,40 +232,64 @@ benchmark data and technical reports.
 Implementation source code and private development
 materials are maintained separately.
 
+Benchmark results are provided for research purposes.
+Performance may vary depending on hardware, software,
+input material and operating conditions.
+
 本リポジトリでは、選定した実験結果、測定データ、
 技術報告書を公開しています。
 
 実装ソースコードおよび非公開の開発資料は
 別途管理しています。
 
+測定結果は研究目的で公開しています。
+ハードウェア・ソフトウェア・入力映像・動作環境により
+性能は変化します。
+
 ---
 
 ## Previous Research | 過去の研究成果
+
+### LUMEA PE7 | AV2 Playback Test
 
 [PE7 Benchmark Data / 全30試行](PE7-trials.csv)
 
 The following AV2 playback tests were conducted under
 different conditions and cannot be directly compared
-with Stage 132.
+with Stage 132 or Stage 200.
 
-以下のAV2再生試験は第132段階と測定条件が異なるため、
-直接の速度比較はできません。
+以下のAV2再生試験は第132段階および第200段階と
+測定条件が異なるため、直接の速度比較はできません。
 
 ---
 
-# LUMEA PE7 | AV2 playback test
-
 Windows • 30 trials • 96 frames per trial • target 30 fps
 
-All trials reached the end. None reached 30 fps. The 25%, 50% and 75% settings describe GPU row packing only. Each fixed split was verified for all 96 frames in each of six trials. Auto used GPU operations inside AVM but packed zero frames on the GPU. The test uses repeated keyframes and a silent PCM clock. Display rate is estimated from counters. No physical display or speaker timing was measured.
+All trials reached the end. None reached 30 fps.
+The 25%, 50% and 75% settings describe GPU row packing only.
+Each fixed split was verified for all 96 frames in each of six trials.
+Auto used GPU operations inside AVM but packed zero frames on the GPU.
+The test uses repeated keyframes and a silent PCM clock.
+Display rate is estimated from counters.
+No physical display or speaker timing was measured.
 
 [All trials / 全30試行](PE7-trials.csv)
 
-## 測定条件と結果
+#### 測定条件と結果
 
-フルHD・4Kは8枚、8Kは2枚の独立画像を繰り返し、各96枚（30fps換算3.2秒）を処理した。各方式を正順・逆順で1回ずつ実行。表示落ちと復号落ちを96から引いた推定表示枚数を、初回映像動作の観測から終了までの時間で割った。起動込みfpsは同じ枚数を読み込み開始からの総時間で割った。同期差は無音音声と映像の内部時計の差。機種詳細は匿名化のため省略した。
+フルHD・4Kは8枚、8Kは2枚の独立画像を繰り返し、
+各96枚（30fps換算3.2秒）を処理した。
+各方式を正順・逆順で1回ずつ実行。
+表示落ちと復号落ちを96から引いた推定表示枚数を、
+初回映像動作の観測から終了までの時間で割った。
+起動込みfpsは同じ枚数を読み込み開始からの総時間で割った。
+同期差は無音音声の内部時計と映像の内部時計の差。
+機種詳細は匿名化のため省略した。
 
-各行は1巡目 / 2巡目。落ちと同期差は2回中の最大値。固定比率は画素詰め替えの行数に対する指定値。全試行の復号落ちは0枚。
+各行は1巡目 / 2巡目。
+落ちと同期差は2回中の最大値。
+固定比率は画素詰め替えの行数に対する指定値。
+全試行の復号落ちは0枚。
 
 |幅|方式|推定fps|起動込みfps|総時間（秒）|表示落ち（枚）|同期差（ms）|保存|
 |---|---|---|---|---|---|---|---|
@@ -141,8 +309,23 @@ All trials reached the end. None reached 30 fps. The 25%, 50% and 75% settings d
 |7680|75%|0.334 / 0.384|0.294 / 0.339|91.751 / 91.331|69|380.53||
 |7680|Auto|0.367 / 0.442|0.348 / 0.389|86.126 / 84.755|66|366.08||
 
-## 読み取り方
+#### 読み取り方
 
-CPU単独より最大コマ落ちまたは最大同期差が増えた方式を除外し、2回のうち低い推定fpsで比較。最速の98％以上の候補ではコマ落ちと同期差を優先する。起動時間は主要な選択基準に入らない。
+CPU単独より最大コマ落ちまたは最大同期差が増えた方式を除外し、
+2回のうち低い推定fpsで比較。
+最速の98％以上の候補ではコマ落ちと同期差を優先する。
+起動時間は主要な選択基準に入らない。
 
-4Kの25％併用は再生開始後の推定fpsが両回ともCPUを上回ったが、初回動作まで約7.1〜7.2秒かかり、総時間は両回ともCPUより長かった。8Kの50％併用は低い方のfpsと最大コマ落ち・同期差でCPUを上回る結果だったが、総時間は両回とも長かった。各条件2回の短時間試験であり、一般動画や長時間の性能への一般化はできない。
+4Kの25％併用は再生開始後の推定fpsが両回ともCPUを上回ったが、
+初回動作まで約7.1〜7.2秒かかり、総時間は両回ともCPUより長かった。
+8Kの50％併用は低い方のfpsと最大コマ落ち・同期差でCPUを上回る結果だったが、
+総時間は両回とも長かった。
+各条件2回の短時間試験であり、一般動画や長時間の性能への一般化はできない。
+
+---
+
+**LUMEA | Independent Multimedia Engine Research**
+
+Research in progress since 2026.
+
+Last updated: December 31, 2026
