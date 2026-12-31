@@ -14,6 +14,34 @@ speed, memory efficiency, energy efficiency and pixel-exact output.
 
 ## Latest Research | 最新の研究成果
 
+### Stages 201–205 — Temporal ZeroPass | 時間軸ZeroPass
+
+December 31, 2026 · H.265 / HEVC → crop and edit → FFV1
+
+[日本語](LUMEA_Stage201_205_JA.md) · [English](LUMEA_Stage201_205_EN.md) · [340 runs / 全測定](LUMEA_Stage201_205.csv) · [Medians / 中央値](LUMEA_Stage201_205_summary.csv)
+
+Can an editor retrieve seven crops without reconstructing every preceding picture in full?
+Across 340 runs on one 49-frame clip, every tested crop and FFV1 output matched the reference.
+
+49枚の映像から末尾7枚の一部分を編集するために、どこまで復元が必要かを調べました。
+同じ試料で実施した340走すべてで、対象画素とFFV1出力が基準に一致しました。
+
+| Stage 205 comparison / 第205段階で再測定 | Reverse tracing / 逆算 | First output / 初回出力 |
+|---|---:|---:|
+| FFmpeg + crop cache / 純正・切り抜き保存 | — | **163.90 ms** |
+| Stage 204 adaptive / 自動 | 67.04 ms | 275.11 ms |
+| Stage 205 address map / 住所録固定 | **18.47 ms** | 243.96 ms |
+
+Building the map during motion extraction cut tracing time by **72.45%** against Stage 204 adaptive.
+FFmpeg with crop caching delivered the first output fastest. Medians of 10 runs per method.
+
+動きの取得と同時に住所録を作り、第204自動方式に比べて逆算時間を**72.45％短縮**しました。
+初回出力は純正FFmpegで切り抜きを保存する方式が最速でした。各方式10走の中央値です。
+
+---
+
+## 8K Research Milestone | 8K研究の節目
+
 ### Stage 200 — LUMEA ZeroPass
 
 **200th Research Milestone | 第200段階記念**
