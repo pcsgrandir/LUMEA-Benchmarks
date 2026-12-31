@@ -14,6 +14,20 @@ speed, memory efficiency, energy efficiency and pixel-exact output.
 
 ## Latest Research | 最新の研究成果
 
+### Stage 211 — AV2 ZeroPass | 住所を作るか、切り抜くだけにするか
+
+January 1, 2027 · Two AV2 clips · 216 first-use runs + 276 session calls
+
+[日本語](LUMEA_Stage211_JA.md) · [English](LUMEA_Stage211_EN.md) · [First use / 初回](LUMEA_Stage211.csv) · [Sessions / 連続使用](LUMEA_Stage211_sessions.csv)
+
+All 492 crops and FFV1 files matched the reference with no added AV2 bytes. Stage 211 chose crop-only in every first-use trial with one expected reuse. Stage 208 had the lowest median elapsed time on both clips in this comparison.
+
+AV2への追加は0 B。全492回で切り抜き画素とFFV1ファイルが一致しました。再利用を1回と見込んだ第211段階は、初回試験の全巡で切り抜き専用を選択。今回の2試料では第208段階の通し時間の中央値が最短でした。
+
+---
+
+## Prior AV2 benchmark | 前回のAV2試験
+
 ### Stage 208 — AV2 ZeroPass | 住所録を追加せずに切り抜く
 
 January 1, 2027 · AV2 → 128 × 96 crop → FFV1
