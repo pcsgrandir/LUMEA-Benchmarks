@@ -14,6 +14,20 @@ speed, memory efficiency, energy efficiency and pixel-exact output.
 
 ## Latest Research | 最新の研究成果
 
+### Stage 208 — AV2 ZeroPass | 住所録を追加せずに切り抜く
+
+January 1, 2027 · AV2 → 128 × 96 crop → FFV1
+
+[日本語](LUMEA_Stage208_JA.md) · [English](LUMEA_Stage208_EN.md) · [72 runs / 全測定](LUMEA_Stage208.csv)
+
+The two original AV2 streams needed **0 extra bytes**. All 72 runs matched the reference crops and FFV1 files. Median end-to-end time fell 9.14% on the motion clip and rose 2.56% on the mostly uniform clip. Limiting output alone accounted for most of the gain. **Only the crop is valid when skipping work.**
+
+元のAV2に住所録を追加せず、全72走で切り抜き画素とFFV1ファイルが一致しました。通し時間の中央値は動きありで9.14%短縮、同色主体で2.56%増加しました。動きありの短縮の大半は出力範囲を絞るだけでも得られました。**処理を省いた場合、切り抜き範囲外に差が出ます。**
+
+---
+
+## Temporal ZeroPass | 時間軸の研究
+
 ### Stages 201–205 — Temporal ZeroPass | 時間軸ZeroPass
 
 December 31, 2026 · H.265 / HEVC → crop and edit → FFV1
