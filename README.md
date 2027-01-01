@@ -318,6 +318,23 @@ input material and operating conditions.
 
 ---
 
+## Contact | 研究に関するお問い合わせ
+
+**Email / 研究窓口**　[pcs.grandir@proton.me](mailto:pcs.grandir@proton.me)  
+**Languages / 対応言語**　English / 日本語
+
+We welcome technical questions, independent verification of our results,
+feedback on the benchmarks and proposals for research collaboration.
+
+技術的なご質問、第三者による検証結果のご報告、
+ベンチマークに関するご意見、共同研究のご提案を歓迎します。
+
+Implementation source code and private research materials are not publicly distributed.
+
+実装ソースコードおよび非公開の研究資料は一般公開していません。
+
+---
+
 ## Previous Research | 過去の研究成果
 
 ### LUMEA PE7 | AV2 Playback Test
@@ -398,4 +415,4 @@ CPU単独より最大コマ落ちまたは最大同期差が増えた方式を�
 
 Research in progress since 2026.
 
-Last updated: December 31, 2026
+Last updated: January 1, 2027
