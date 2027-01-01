@@ -14,6 +14,20 @@ speed, memory efficiency, energy efficiency and pixel-exact output.
 
 ## Latest Research | 最新の研究成果
 
+### Stage 300 — LUMEA Photon Engine | 素材交代時のメモリー制御
+
+January 1, 2027 · AV2 crops · 4 clients · FFV1
+
+[日本語](LUMEA_Stage300_JA.md) · [English](LUMEA_Stage300_EN.md) · [Two clips / 二素材](LUMEA_Stage300.csv) · [Sessions / 100交代](LUMEA_Stage300_sessions.csv) · [Pages / ページ測定](LUMEA_Stage300_pages.csv)
+
+**The 10 MiB target held at 100 of 100 handoffs and at 0 of 100 subsequent outputs.** Stage 300 switches between retaining and releasing decoder workspace pages. All tested crops and FFV1 outputs matched the reference. The target applies to four work areas only.
+
+**素材交代でページを返した直後は100回すべてで10 MiBの目安を達成し、次の出力後は0回でした。** 第300段階は復号器の4作業領域で保持と解放を自動選択します。試験した切り抜き画素とFFV1出力はすべて基準と一致しました。
+
+---
+
+## Earlier results | 過去の研究成果
+
 ### Stage 211 — AV2 ZeroPass | 住所を作るか、切り抜くだけにするか
 
 January 1, 2027 · Two AV2 clips · 216 first-use runs + 276 session calls
